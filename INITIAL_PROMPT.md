@@ -1,0 +1,1 @@
+Please use the INITIAL_PROMPT_TEMPLATE.md with Technology X being '<fill_this_in>' and Technology Y being '<fill_this_in>' and create a `PROMPT.md` that I can use to migrate the codebase. Make sure you analyze the codebase to adjust the template where appropriate.

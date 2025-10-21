@@ -17,7 +17,8 @@ public class UserServiceTest {
     
     @Before
     public void setUp() {
-        userService = UserService.getInstance();
+        userService = new UserService();
+        userService.init(); // Call the @PostConstruct method manually in tests
     }
     
     @Test

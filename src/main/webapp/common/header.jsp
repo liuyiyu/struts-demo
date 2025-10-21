@@ -1,11 +1,13 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="s" uri="/struts-tags" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Struts Demo Application</title>
+    <title>Spring MVC Demo Application</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -150,21 +152,28 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Struts Demo Application</h1>
+            <h1>Spring MVC Demo Application</h1>
         </div>
         
         <div class="nav">
-            <a href="<s:url action='index'/>">Home</a>
-            <a href="<s:url action='userList'/>">User List</a>
-            <a href="<s:url action='userForm'/>">Add User</a>
+            <a href="<c:url value='/'/>">Home</a>
+            <a href="<c:url value='/user/list'/>">User List</a>
+            <a href="<c:url value='/user/form'/>">Add User</a>
         </div>
         
-        <!-- Display action messages -->
-        <s:if test="hasActionMessages()">
+        <!-- Display success messages -->
+        <c:if test="${not empty successMessage}">
             <div class="message">
-                <s:actionmessage />
+                ${successMessage}
             </div>
-        </s:if>
+        </c:if>
+        
+        <!-- Display error messages -->
+        <c:if test="${not empty errorMessage}">
+            <div class="error">
+                ${errorMessage}
+            </div>
+        </c:if>
         
         <!-- Display action errors -->
         <s:if test="hasActionErrors()">
