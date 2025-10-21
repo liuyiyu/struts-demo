@@ -61,3 +61,22 @@ Thumbs.db
 # H2 database files (if using file-based H2)
 *.h2.db
 *.trace.db
+
+# Node.js and npm (for React frontend)
+frontend/node_modules/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/build/
+frontend/dist/
+
+# Spring Boot
+HELP.md
+
+# Temporary files
+*.tmp
+*.temp
+
+# Backup files
+*.bak
+*.old
