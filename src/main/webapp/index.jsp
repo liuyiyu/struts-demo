@@ -1,12 +1,12 @@
 <%@ include file="common/header.jsp" %>
 
-<h2>Welcome to Struts Demo Application</h2>
+<h2>Welcome to Spring MVC Demo Application</h2>
 
-<p>This is a sample Struts 2 application demonstrating:</p>
+<p>This is a sample Spring MVC application demonstrating:</p>
 <ul>
-    <li><strong>Struts 2 Framework</strong> - MVC pattern implementation</li>
-    <li><strong>JSP Pages</strong> - View layer with Struts tags</li>
-    <li><strong>Action Classes</strong> - Controller layer handling business logic</li>
+    <li><strong>Spring MVC Framework</strong> - Modern MVC pattern implementation</li>
+    <li><strong>JSP Pages</strong> - View layer with Spring Form tags and JSTL</li>
+    <li><strong>Controller Classes</strong> - Controller layer handling business logic</li>
     <li><strong>In-Memory H2 Database</strong> - Data persistence layer</li>
 </ul>
 
@@ -24,8 +24,8 @@
 <div style="margin: 30px 0;">
     <h3>Quick Start</h3>
     <p>Click on "User List" to view all users or "Add User" to create a new user.</p>
-    <a href="<s:url action='userList'/>" class="btn">View Users</a>
-    <a href="<s:url action='userForm'/>" class="btn">Add New User</a>
+    <a href="<c:url value='/users'/>" class="btn">View Users</a>
+    <a href="<c:url value='/users/new'/>" class="btn">Add New User</a>
 </div>
 
 <div style="margin: 30px 0; padding: 15px; background-color: #e7f3ff; border-left: 4px solid #2196F3;">

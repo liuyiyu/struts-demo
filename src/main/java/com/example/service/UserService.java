@@ -1,6 +1,7 @@
 package com.example.service;
 
 import com.example.model.User;
+import org.springframework.stereotype.Service;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -9,23 +10,15 @@ import java.util.List;
 /**
  * User service class that handles database operations using H2 in-memory database
  */
+@Service
 public class UserService {
     private static final String DB_URL = "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1";
     private static final String DB_USER = "sa";
     private static final String DB_PASSWORD = "";
     
-    private static UserService instance;
-    
-    private UserService() {
+    public UserService() {
         initializeDatabase();
         insertSampleData();
-    }
-    
-    public static synchronized UserService getInstance() {
-        if (instance == null) {
-            instance = new UserService();
-        }
-        return instance;
     }
     
     /**

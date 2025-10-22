@@ -1,57 +1,59 @@
 <%@ include file="common/header.jsp" %>
 
 <h2>
-    <s:if test="user.id != null">
-        Edit User
-    </s:if>
-    <s:else>
-        Add New User
-    </s:else>
+    <c:choose>
+        <c:when test="${user.id != null}">
+            Edit User
+        </c:when>
+        <c:otherwise>
+            Add New User
+        </c:otherwise>
+    </c:choose>
 </h2>
 
-<s:form action="saveUser" method="post">
-    <s:hidden name="user.id" value="%{user.id}" />
+<form:form modelAttribute="user" action="${pageContext.request.contextPath}/users" method="post">
+    <form:hidden path="id" />
     
     <div class="form-group">
-        <s:textfield name="user.firstName" 
-                     label="First Name" 
-                     value="%{user.firstName}" 
-                     placeholder="Enter first name"
-                     required="true" />
-        <s:fielderror fieldName="user.firstName" cssClass="error" />
+        <label for="firstName">First Name:</label>
+        <form:input path="firstName" 
+                   placeholder="Enter first name"
+                   required="true" 
+                   cssClass="form-control" />
+        <form:errors path="firstName" cssClass="error" />
     </div>
     
     <div class="form-group">
-        <s:textfield name="user.lastName" 
-                     label="Last Name" 
-                     value="%{user.lastName}" 
-                     placeholder="Enter last name"
-                     required="true" />
-        <s:fielderror fieldName="user.lastName" cssClass="error" />
+        <label for="lastName">Last Name:</label>
+        <form:input path="lastName" 
+                   placeholder="Enter last name"
+                   required="true" 
+                   cssClass="form-control" />
+        <form:errors path="lastName" cssClass="error" />
     </div>
     
     <div class="form-group">
-        <s:textfield name="user.email" 
-                     label="Email" 
-                     value="%{user.email}" 
-                     placeholder="Enter email address"
-                     type="email"
-                     required="true" />
-        <s:fielderror fieldName="user.email" cssClass="error" />
+        <label for="email">Email:</label>
+        <form:input path="email" 
+                   type="email"
+                   placeholder="Enter email address"
+                   required="true" 
+                   cssClass="form-control" />
+        <form:errors path="email" cssClass="error" />
     </div>
     
     <div class="form-group">
-        <s:textfield name="user.phone" 
-                     label="Phone" 
-                     value="%{user.phone}" 
-                     placeholder="Enter phone number" />
-        <s:fielderror fieldName="user.phone" cssClass="error" />
+        <label for="phone">Phone:</label>
+        <form:input path="phone" 
+                   placeholder="Enter phone number" 
+                   cssClass="form-control" />
+        <form:errors path="phone" cssClass="error" />
     </div>
     
     <div style="margin-top: 20px;">
-        <s:submit value="Save User" cssClass="btn" />
-        <a href="<s:url action='userList'/>" class="btn" style="background-color: #6c757d; margin-left: 10px;">Cancel</a>
+        <input type="submit" value="Save User" class="btn" />
+        <a href="<c:url value='/users'/>" class="btn" style="background-color: #6c757d; margin-left: 10px;">Cancel</a>
     </div>
-</s:form>
+</form:form>
 
 <%@ include file="common/footer.jsp" %>

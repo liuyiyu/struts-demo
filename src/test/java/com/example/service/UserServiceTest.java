@@ -17,7 +17,7 @@ public class UserServiceTest {
     
     @Before
     public void setUp() {
-        userService = UserService.getInstance();
+        userService = new UserService();
     }
     
     @Test
