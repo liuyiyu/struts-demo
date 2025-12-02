@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"name": "struts-demo",
+			"path": "struts-demo"
+		},
+		{
+			"name": "springbootnewapp",
+			"path": "springbootnewapp"
+		}
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "automatic",
+		"files.exclude": {
+			"**/target": true,
+			"**/.classpath": true,
+			"**/.project": true,
+			"**/.settings": true,
+			"**/.factorypath": true
+		}
+	}
+}
