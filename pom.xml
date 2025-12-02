@@ -42,6 +42,13 @@
             <artifactId>struts2-config-browser-plugin</artifactId>
             <version>${struts.version}</version>
         </dependency>
+        
+        <!-- Struts 2 Tiles Plugin -->
+        <dependency>
+            <groupId>org.apache.struts</groupId>
+            <artifactId>struts2-tiles-plugin</artifactId>
+            <version>${struts.version}</version>
+        </dependency>
 
         <!-- Servlet API -->
         <dependency>

@@ -54,11 +54,10 @@ public class UserService {
      * Insert sample data into the users table
      */
     private void insertSampleData() {
-        List<User> sampleUsers = List.of(
-            new User("John", "Doe", "john.doe@example.com", "555-0101"),
-            new User("Jane", "Smith", "jane.smith@example.com", "555-0102"),
-            new User("Mike", "Johnson", "mike.johnson@example.com", "555-0103")
-        );
+        List<User> sampleUsers = new ArrayList<>();
+        sampleUsers.add(new User("John", "Doe", "john.doe@example.com", "555-0101"));
+        sampleUsers.add(new User("Jane", "Smith", "jane.smith@example.com", "555-0102"));
+        sampleUsers.add(new User("Mike", "Johnson", "mike.johnson@example.com", "555-0103"));
         
         for (User user : sampleUsers) {
             save(user);

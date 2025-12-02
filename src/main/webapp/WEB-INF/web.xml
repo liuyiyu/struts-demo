@@ -7,6 +7,17 @@
 
     <display-name>Struts Demo Application</display-name>
     
+    <!-- Tiles Listener -->
+    <listener>
+        <listener-class>org.apache.struts2.tiles.StrutsTilesListener</listener-class>
+    </listener>
+    
+    <!-- Tiles Configuration -->
+    <context-param>
+        <param-name>org.apache.tiles.impl.BasicTilesContainer.DEFINITIONS_CONFIG</param-name>
+        <param-value>/WEB-INF/tiles.xml</param-value>
+    </context-param>
+    
     <!-- Struts 2 Filter -->
     <filter>
         <filter-name>struts2</filter-name>
