@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <div style="max-width: 800px;">
     <h2 style="color: #2c3e50; margin-bottom: 20px; font-size: 28px;">Welcome to Spring MVC Demo Application</h2>

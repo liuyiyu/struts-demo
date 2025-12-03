@@ -1,1 +1,5 @@
+com\example\newapp\controller\UserControllerTest.class
+com\example\newapp\dao\UserDaoTest.class
+com\example\newapp\model\UserTest.class
 com\example\newapp\controller\HomeControllerTest.class
+com\example\newapp\service\UserServiceTest.class

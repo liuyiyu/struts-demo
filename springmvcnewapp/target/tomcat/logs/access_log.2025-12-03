@@ -1,2 +1,0 @@
-0:0:0:0:0:0:0:1 - - [03/Dec/2025:17:02:37 +0800] "GET /springmvcnewapp/ HTTP/1.1" 200 6249 http-bio-8080-exec-1 1556
-0:0:0:0:0:0:0:1 - - [03/Dec/2025:17:02:40 +0800] "GET /springmvcnewapp/ HTTP/1.1" 200 6249 http-bio-8080-exec-3 4

@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <aside style="width: 250px; background-color: #34495e; color: white; padding: 20px; min-height: calc(100vh - 140px);">
     <nav>
         <h3 style="color: #ecf0f1; margin-bottom: 20px; font-size: 18px; border-bottom: 2px solid #3498db; padding-bottom: 10px;">Navigation</h3>

@@ -1,2 +1,10 @@
 com\example\newapp\config\WebMvcConfig.class
+com\example\newapp\dao\UserDaoImpl$UserRowMapper.class
+com\example\newapp\config\DataSourceConfig.class
+com\example\newapp\model\User.class
+com\example\newapp\dao\UserDaoImpl.class
+com\example\newapp\service\UserService.class
+com\example\newapp\service\UserServiceImpl.class
+com\example\newapp\dao\UserDao.class
 com\example\newapp\controller\HomeController.class
+com\example\newapp\controller\UserController.class
