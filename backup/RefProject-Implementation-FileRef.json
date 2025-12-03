@@ -1,0 +1,761 @@
+{
+  "projectName": "Struts Demo Application",
+  "analysisDate": "2025-12-02",
+  "sourceWorkspace": "struts-demo",
+  "targetWorkspace": "springmvcnewapp",
+  "migrationFramework": "Spring MVC with Jakarta namespace, Java 21",
+  
+  "pages": [
+    {
+      "pageName": "Home",
+      "url": "/index.action",
+      "screenTitle": "Home - Struts Demo",
+      "tilesDefinition": "home",
+      "complexity": "Low",
+      "description": "Welcome page with application overview and quick links"
+    },
+    {
+      "pageName": "User List",
+      "url": "/user-list.action",
+      "screenTitle": "User List - Struts Demo",
+      "tilesDefinition": "userList",
+      "complexity": "Medium",
+      "description": "Display all users in table format with Edit/Delete actions"
+    },
+    {
+      "pageName": "User Form",
+      "url": "/user-form.action",
+      "screenTitle": "User Form - Struts Demo",
+      "tilesDefinition": "userForm",
+      "complexity": "Medium",
+      "description": "Form for creating new users or editing existing users"
+    }
+  ],
+  
+  "frontendFiles": {
+    "jspPages": [
+      {
+        "path": "src/main/webapp/index.jsp",
+        "type": "entry",
+        "description": "Application entry point, welcome page with features",
+        "includesFiles": [
+          "src/main/webapp/common/header.jsp",
+          "src/main/webapp/common/footer.jsp"
+        ],
+        "strutsTags": ["s:url"],
+        "migrationNotes": "Simple page with Struts URL tags, convert to Spring c:url"
+      },
+      {
+        "path": "src/main/webapp/WEB-INF/tiles/pages/home.jsp",
+        "type": "content",
+        "description": "Home page content rendered via Tiles",
+        "strutsTags": ["s:a"],
+        "migrationNotes": "Replace Struts anchor tags with Spring/JSTL equivalents"
+      },
+      {
+        "path": "src/main/webapp/WEB-INF/tiles/pages/user-list.jsp",
+        "type": "content",
+        "description": "User list table with edit/delete actions",
+        "strutsTags": ["s:if", "s:else", "s:iterator", "s:property", "s:a", "s:param"],
+        "formFields": [],
+        "migrationNotes": "Replace s:iterator with c:forEach, s:property with EL expressions, s:if/s:else with c:if/c:choose"
+      },
+      {
+        "path": "src/main/webapp/WEB-INF/tiles/pages/user-form.jsp",
+        "type": "content",
+        "description": "User form for create/edit operations",
+        "strutsTags": ["s:if", "s:else", "s:form", "s:hidden", "s:textfield", "s:fielderror", "s:submit", "s:a"],
+        "formFields": [
+          {
+            "name": "user.id",
+            "type": "hidden",
+            "required": false
+          },
+          {
+            "name": "user.firstName",
+            "type": "text",
+            "required": true,
+            "validation": "Required field"
+          },
+          {
+            "name": "user.lastName",
+            "type": "text",
+            "required": true,
+            "validation": "Required field"
+          },
+          {
+            "name": "user.email",
+            "type": "email",
+            "required": true,
+            "validation": "Required field, valid email format"
+          },
+          {
+            "name": "user.phone",
+            "type": "text",
+            "required": false
+          }
+        ],
+        "migrationNotes": "Replace s:form with form:form, s:textfield with form:input, s:fielderror with form:errors"
+      }
+    ],
+    "layoutComponents": [
+      {
+        "path": "src/main/webapp/WEB-INF/tiles/layout/base-layout.jsp",
+        "type": "layout",
+        "description": "Base Tiles layout template",
+        "tilesTags": ["tiles:getAsString", "tiles:insertAttribute"],
+        "sections": ["header", "menu", "body", "footer"],
+        "migrationNotes": "Remove Tiles tags, convert to JSP includes with jsp:include"
+      },
+      {
+        "path": "src/main/webapp/WEB-INF/tiles/layout/header.jsp",
+        "type": "include",
+        "description": "Application header with branding",
+        "strutsTags": [],
+        "migrationNotes": "Reuse as-is with jsp:include"
+      },
+      {
+        "path": "src/main/webapp/WEB-INF/tiles/layout/menu.jsp",
+        "type": "include",
+        "description": "Left sidebar navigation menu",
+        "strutsTags": ["s:a"],
+        "migrationNotes": "Replace s:a with c:url for action links"
+      },
+      {
+        "path": "src/main/webapp/WEB-INF/tiles/layout/footer.jsp",
+        "type": "include",
+        "description": "Application footer",
+        "strutsTags": [],
+        "migrationNotes": "Reuse as-is with jsp:include"
+      }
+    ],
+    "legacyFiles": [
+      {
+        "path": "src/main/webapp/user-form.jsp",
+        "status": "unused",
+        "migrationNotes": "Legacy file not used in Tiles-based structure"
+      },
+      {
+        "path": "src/main/webapp/user-list.jsp",
+        "status": "unused",
+        "migrationNotes": "Legacy file not used in Tiles-based structure"
+      },
+      {
+        "path": "src/main/webapp/common/header.jsp",
+        "status": "unused",
+        "migrationNotes": "Replaced by Tiles header component"
+      },
+      {
+        "path": "src/main/webapp/common/footer.jsp",
+        "status": "unused",
+        "migrationNotes": "Replaced by Tiles footer component"
+      }
+    ]
+  },
+  
+  "backendFiles": {
+    "actions": [
+      {
+        "path": "src/main/java/com/example/action/IndexAction.java",
+        "className": "IndexAction",
+        "package": "com.example.action",
+        "extends": "ActionSupport",
+        "methods": [
+          {
+            "name": "execute",
+            "returnType": "String",
+            "parameters": [],
+            "strutsResult": "SUCCESS",
+            "tilesView": "home",
+            "description": "Renders home page",
+            "migrationTarget": "HomeController.home()"
+          }
+        ],
+        "dependencies": [],
+        "complexity": "Low",
+        "migrationNotes": "Convert to @Controller with @GetMapping(\"/\") or @GetMapping(\"/home\")"
+      },
+      {
+        "path": "src/main/java/com/example/action/UserAction.java",
+        "className": "UserAction",
+        "package": "com.example.action",
+        "extends": "ActionSupport",
+        "methods": [
+          {
+            "name": "list",
+            "returnType": "String",
+            "parameters": [],
+            "strutsResult": "SUCCESS",
+            "tilesView": "userList",
+            "description": "List all users",
+            "businessLogic": "Calls userService.getAllUsers()",
+            "migrationTarget": "UserController.listUsers(Model)"
+          },
+          {
+            "name": "showForm",
+            "returnType": "String",
+            "parameters": ["userId (optional)"],
+            "strutsResult": "SUCCESS/ERROR",
+            "tilesView": "userForm",
+            "description": "Display user form for create or edit",
+            "businessLogic": "If userId provided, loads user for editing",
+            "migrationTarget": "UserController.showForm(@RequestParam(required=false) Long userId, Model)"
+          },
+          {
+            "name": "edit",
+            "returnType": "String",
+            "parameters": ["userId"],
+            "strutsResult": "SUCCESS/ERROR",
+            "tilesView": "userForm",
+            "description": "Load user for editing",
+            "businessLogic": "Calls userService.getUserById(userId)",
+            "migrationTarget": "UserController.editUser(@RequestParam Long userId, Model)"
+          },
+          {
+            "name": "save",
+            "returnType": "String",
+            "parameters": ["user"],
+            "strutsResult": "SUCCESS/INPUT",
+            "redirectAction": "user-list",
+            "description": "Save user (create or update)",
+            "businessLogic": "Validates user, calls userService.save(user)",
+            "validation": "firstName, lastName, email required; email format validation",
+            "migrationTarget": "UserController.saveUser(@Valid @ModelAttribute User, BindingResult, RedirectAttributes)"
+          },
+          {
+            "name": "delete",
+            "returnType": "String",
+            "parameters": ["userId"],
+            "strutsResult": "SUCCESS/ERROR",
+            "redirectAction": "user-list",
+            "description": "Delete user by ID",
+            "businessLogic": "Calls userService.deleteUser(userId)",
+            "migrationTarget": "UserController.deleteUser(@RequestParam Long userId, RedirectAttributes)"
+          }
+        ],
+        "properties": [
+          {
+            "name": "userService",
+            "type": "UserService",
+            "initialization": "Singleton instance"
+          },
+          {
+            "name": "users",
+            "type": "List<User>",
+            "description": "List of users for display"
+          },
+          {
+            "name": "user",
+            "type": "User",
+            "description": "Single user for form binding"
+          },
+          {
+            "name": "userId",
+            "type": "Long",
+            "description": "User ID parameter"
+          }
+        ],
+        "validationMethods": [
+          "validateUser()",
+          "isValidEmail(String)"
+        ],
+        "dependencies": ["UserService", "User"],
+        "complexity": "Medium",
+        "migrationNotes": "Convert to @Controller, replace ActionSupport with Spring MVC patterns, use @Autowired for dependency injection, implement validation with @Valid and BindingResult"
+      }
+    ],
+    "services": [
+      {
+        "path": "src/main/java/com/example/service/UserService.java",
+        "className": "UserService",
+        "package": "com.example.service",
+        "pattern": "Singleton",
+        "methods": [
+          {
+            "name": "getInstance",
+            "returnType": "UserService",
+            "static": true,
+            "description": "Get singleton instance"
+          },
+          {
+            "name": "getAllUsers",
+            "returnType": "List<User>",
+            "parameters": [],
+            "sql": "SELECT * FROM users ORDER BY id",
+            "description": "Retrieve all users from database"
+          },
+          {
+            "name": "getUserById",
+            "returnType": "User",
+            "parameters": ["Long id"],
+            "sql": "SELECT * FROM users WHERE id = ?",
+            "description": "Get user by ID"
+          },
+          {
+            "name": "save",
+            "returnType": "void",
+            "parameters": ["User user"],
+            "description": "Insert new user or update existing",
+            "businessLogic": "Determines insert vs update based on user.id"
+          },
+          {
+            "name": "deleteUser",
+            "returnType": "void",
+            "parameters": ["Long id"],
+            "sql": "DELETE FROM users WHERE id = ?",
+            "description": "Delete user by ID"
+          }
+        ],
+        "privateMethods": [
+          {
+            "name": "initializeDatabase",
+            "description": "Creates users table if not exists"
+          },
+          {
+            "name": "insertSampleData",
+            "description": "Populates initial sample data"
+          },
+          {
+            "name": "insertUser",
+            "description": "INSERT operation"
+          },
+          {
+            "name": "updateUser",
+            "description": "UPDATE operation"
+          }
+        ],
+        "dependencies": ["User", "JDBC", "H2 Database"],
+        "complexity": "Medium",
+        "migrationNotes": "Add @Service annotation, remove singleton pattern (use Spring-managed bean), consider using Spring Data JPA or JdbcTemplate instead of raw JDBC"
+      }
+    ],
+    "models": [
+      {
+        "path": "src/main/java/com/example/model/User.java",
+        "className": "User",
+        "package": "com.example.model",
+        "type": "POJO",
+        "implements": ["Serializable"],
+        "properties": [
+          {
+            "name": "id",
+            "type": "Long",
+            "description": "Unique identifier"
+          },
+          {
+            "name": "firstName",
+            "type": "String",
+            "required": true,
+            "validation": "Not null, not empty"
+          },
+          {
+            "name": "lastName",
+            "type": "String",
+            "required": true,
+            "validation": "Not null, not empty"
+          },
+          {
+            "name": "email",
+            "type": "String",
+            "required": true,
+            "validation": "Not null, not empty, valid email format"
+          },
+          {
+            "name": "phone",
+            "type": "String",
+            "required": false
+          }
+        ],
+        "constructors": [
+          "No-arg constructor",
+          "Constructor with all fields except id",
+          "Constructor with all fields"
+        ],
+        "methods": [
+          "Standard getters and setters",
+          "toString()"
+        ],
+        "complexity": "Low",
+        "migrationNotes": "Add Jakarta validation annotations (@NotNull, @NotEmpty, @Email), consider adding @Entity if using JPA"
+      }
+    ]
+  },
+  
+  "configurationFiles": {
+    "struts": {
+      "path": "src/main/resources/struts.xml",
+      "constants": [
+        {
+          "name": "struts.devMode",
+          "value": "true"
+        },
+        {
+          "name": "struts.ui.theme",
+          "value": "simple"
+        },
+        {
+          "name": "struts.action.extension",
+          "value": "action"
+        }
+      ],
+      "package": {
+        "name": "default",
+        "extends": "tiles-default"
+      },
+      "actionMappings": [
+        {
+          "name": "index",
+          "class": "com.example.action.IndexAction",
+          "method": "execute",
+          "results": [
+            {
+              "name": "success",
+              "type": "tiles",
+              "value": "home"
+            }
+          ]
+        },
+        {
+          "name": "user-list",
+          "class": "com.example.action.UserAction",
+          "method": "list",
+          "results": [
+            {
+              "name": "success",
+              "type": "tiles",
+              "value": "userList"
+            }
+          ]
+        },
+        {
+          "name": "user-form",
+          "class": "com.example.action.UserAction",
+          "method": "showForm",
+          "results": [
+            {
+              "name": "success",
+              "type": "tiles",
+              "value": "userForm"
+            }
+          ]
+        },
+        {
+          "name": "saveUser",
+          "class": "com.example.action.UserAction",
+          "method": "save",
+          "results": [
+            {
+              "name": "success",
+              "type": "redirectAction",
+              "value": "user-list"
+            },
+            {
+              "name": "input",
+              "type": "tiles",
+              "value": "userForm"
+            }
+          ]
+        },
+        {
+          "name": "editUser",
+          "class": "com.example.action.UserAction",
+          "method": "edit",
+          "results": [
+            {
+              "name": "success",
+              "type": "tiles",
+              "value": "userForm"
+            }
+          ]
+        },
+        {
+          "name": "deleteUser",
+          "class": "com.example.action.UserAction",
+          "method": "delete",
+          "results": [
+            {
+              "name": "success",
+              "type": "redirectAction",
+              "value": "user-list"
+            }
+          ]
+        }
+      ],
+      "migrationNotes": "Replace with Spring MVC Java-based configuration (@Configuration, @EnableWebMvc, @ComponentScan)"
+    },
+    "tiles": {
+      "path": "src/main/webapp/WEB-INF/tiles.xml",
+      "baseDefinition": {
+        "name": "baseLayout",
+        "template": "/WEB-INF/tiles/layout/base-layout.jsp",
+        "attributes": [
+          {
+            "name": "title",
+            "value": "Struts Demo"
+          },
+          {
+            "name": "header",
+            "value": "/WEB-INF/tiles/layout/header.jsp"
+          },
+          {
+            "name": "menu",
+            "value": "/WEB-INF/tiles/layout/menu.jsp"
+          },
+          {
+            "name": "body",
+            "value": ""
+          },
+          {
+            "name": "footer",
+            "value": "/WEB-INF/tiles/layout/footer.jsp"
+          }
+        ]
+      },
+      "definitions": [
+        {
+          "name": "home",
+          "extends": "baseLayout",
+          "title": "Home - Struts Demo",
+          "body": "/WEB-INF/tiles/pages/home.jsp"
+        },
+        {
+          "name": "userList",
+          "extends": "baseLayout",
+          "title": "User List - Struts Demo",
+          "body": "/WEB-INF/tiles/pages/user-list.jsp"
+        },
+        {
+          "name": "userForm",
+          "extends": "baseLayout",
+          "title": "User Form - Struts Demo",
+          "body": "/WEB-INF/tiles/pages/user-form.jsp"
+        }
+      ],
+      "migrationNotes": "Remove Tiles completely, use JSP includes (jsp:include) for header/menu/footer"
+    },
+    "web": {
+      "path": "src/main/webapp/WEB-INF/web.xml",
+      "version": "3.0",
+      "components": [
+        {
+          "type": "listener",
+          "class": "org.apache.struts2.tiles.StrutsTilesListener",
+          "migrationAction": "Remove"
+        },
+        {
+          "type": "context-param",
+          "name": "org.apache.tiles.impl.BasicTilesContainer.DEFINITIONS_CONFIG",
+          "value": "/WEB-INF/tiles.xml",
+          "migrationAction": "Remove"
+        },
+        {
+          "type": "filter",
+          "name": "struts2",
+          "class": "org.apache.struts2.dispatcher.filter.StrutsPrepareAndExecuteFilter",
+          "urlPattern": "/*",
+          "migrationAction": "Replace with DispatcherServlet"
+        },
+        {
+          "type": "welcome-file",
+          "value": "index.jsp",
+          "migrationAction": "Update to point to Spring MVC home controller"
+        },
+        {
+          "type": "session-config",
+          "timeout": "30",
+          "migrationAction": "Keep as-is"
+        }
+      ],
+      "migrationNotes": "Replace Struts filter with Spring DispatcherServlet, remove Tiles configuration, configure Spring application context"
+    },
+    "maven": {
+      "path": "pom.xml",
+      "groupId": "com.example",
+      "artifactId": "struts-demo",
+      "version": "1.0.0",
+      "packaging": "war",
+      "javaVersion": "8",
+      "dependencies": {
+        "toRemove": [
+          "struts2-core:2.5.30",
+          "struts2-convention-plugin:2.5.30",
+          "struts2-config-browser-plugin:2.5.30",
+          "struts2-tiles-plugin:2.5.30"
+        ],
+        "toAdd": [
+          "spring-webmvc",
+          "spring-context",
+          "spring-web",
+          "spring-core",
+          "spring-test",
+          "jakarta.servlet-api",
+          "jakarta.servlet.jsp.jstl-api"
+        ],
+        "toKeep": [
+          "javax.servlet-api:3.1.0 (upgrade to jakarta.servlet-api)",
+          "jstl:1.2",
+          "h2:1.4.200"
+        ],
+        "toUpgrade": [
+          "junit:4.13.2 → junit-jupiter:5.x"
+        ],
+        "toAddForTesting": [
+          "mockito-core",
+          "mockito-junit-jupiter",
+          "spring-test"
+        ]
+      },
+      "migrationNotes": "Update to Java 21, remove all Struts dependencies, add Spring MVC dependencies, upgrade JUnit to 5.x, add Mockito"
+    }
+  },
+  
+  "database": {
+    "type": "H2 In-Memory",
+    "url": "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1",
+    "user": "sa",
+    "password": "",
+    "tables": [
+      {
+        "name": "users",
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "constraints": ["PRIMARY KEY", "AUTO_INCREMENT"]
+          },
+          {
+            "name": "first_name",
+            "type": "VARCHAR(50)",
+            "constraints": ["NOT NULL"]
+          },
+          {
+            "name": "last_name",
+            "type": "VARCHAR(50)",
+            "constraints": ["NOT NULL"]
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(100)",
+            "constraints": ["NOT NULL", "UNIQUE"]
+          },
+          {
+            "name": "phone",
+            "type": "VARCHAR(20)",
+            "constraints": []
+          }
+        ],
+        "sampleData": [
+          {
+            "firstName": "John",
+            "lastName": "Doe",
+            "email": "john.doe@example.com",
+            "phone": "555-0101"
+          },
+          {
+            "firstName": "Jane",
+            "lastName": "Smith",
+            "email": "jane.smith@example.com",
+            "phone": "555-0102"
+          },
+          {
+            "firstName": "Mike",
+            "lastName": "Johnson",
+            "email": "mike.johnson@example.com",
+            "phone": "555-0103"
+          }
+        ]
+      }
+    ],
+    "migrationNotes": "Consider using Spring Data JPA or JdbcTemplate, configure DataSource bean in Spring configuration"
+  },
+  
+  "testFiles": [
+    {
+      "path": "src/test/java/com/example/service/UserServiceTest.java",
+      "className": "UserServiceTest",
+      "package": "com.example.service",
+      "framework": "JUnit 4",
+      "testMethods": [
+        "testGetAllUsers()",
+        "testSaveAndGetUser()",
+        "testUpdateUser()",
+        "testDeleteUser()"
+      ],
+      "coverage": "Service layer only",
+      "migrationNotes": "Upgrade to JUnit 5, add @ExtendWith(MockitoExtension.class), mock dependencies, achieve 80% coverage"
+    }
+  ],
+  
+  "migrationSummary": {
+    "overallComplexity": "Low to Medium",
+    "estimatedEffort": "2-3 days",
+    "keyComponents": {
+      "actions": 2,
+      "services": 1,
+      "models": 1,
+      "jspPages": 7,
+      "configFiles": 4
+    },
+    "migrationPhases": [
+      {
+        "phase": 1,
+        "name": "Infrastructure",
+        "tasks": [
+          "Update Maven dependencies",
+          "Create Spring configuration classes",
+          "Update web.xml for DispatcherServlet"
+        ]
+      },
+      {
+        "phase": 2,
+        "name": "Backend Migration",
+        "tasks": [
+          "Convert UserAction to UserController",
+          "Add @Service to UserService",
+          "Convert IndexAction to HomeController"
+        ]
+      },
+      {
+        "phase": 3,
+        "name": "View Migration",
+        "tasks": [
+          "Replace Tiles with JSP includes",
+          "Convert Struts tags to Spring Form tags",
+          "Update error handling and validation"
+        ]
+      },
+      {
+        "phase": 4,
+        "name": "Testing",
+        "tasks": [
+          "Create unit tests for services",
+          "Create integration tests for controllers",
+          "Achieve 80% coverage"
+        ]
+      },
+      {
+        "phase": 5,
+        "name": "Verification",
+        "tasks": [
+          "Build verification: mvn clean compile",
+          "Run all tests: mvn test",
+          "Package application: mvn clean package"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Validation logic differences",
+        "mitigation": "Use Jakarta validation annotations and Spring's BindingResult"
+      },
+      {
+        "risk": "Tiles to JSP includes conversion",
+        "mitigation": "Create common layout JSP with include directives"
+      },
+      {
+        "risk": "Action messages handling",
+        "mitigation": "Use RedirectAttributes for flash attributes"
+      }
+    ]
+  }
+}
