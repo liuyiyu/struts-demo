@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+    "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    <!-- Set development mode to true for debugging -->
+    <constant name="struts.devMode" value="true" />
+    <constant name="struts.ui.theme" value="simple" />
+    <constant name="struts.action.extension" value="action" />
+    
+    <!-- Package configuration with Tiles -->
+    <package name="default" extends="tiles-default">
+        
+        <!-- Index action -->
+        <action name="index" class="com.example.action.IndexAction">
+            <result name="success" type="tiles">home</result>
+        </action>
+        
+        <!-- User management actions -->
+        <action name="user-list" class="com.example.action.UserAction" method="list">
+            <result name="success" type="tiles">userList</result>
+        </action>
+        
+        <action name="user-form" class="com.example.action.UserAction" method="showForm">
+            <result name="success" type="tiles">userForm</result>
+        </action>
+        
+        <action name="saveUser" class="com.example.action.UserAction" method="save">
+            <result name="success" type="redirectAction">user-list</result>
+            <result name="input" type="tiles">userForm</result>
+        </action>
+        
+        <action name="editUser" class="com.example.action.UserAction" method="edit">
+            <result name="success" type="tiles">userForm</result>
+        </action>
+        
+        <action name="deleteUser" class="com.example.action.UserAction" method="delete">
+            <result name="success" type="redirectAction">user-list</result>
+        </action>
+        
+        <!-- Legacy actions for backward compatibility -->
+        <action name="userList" class="com.example.action.UserAction" method="list">
+            <result name="success" type="tiles">userList</result>
+        </action>
+        
+        <action name="userForm" class="com.example.action.UserAction" method="showForm">
+            <result name="success" type="tiles">userForm</result>
+        </action>
+        
+    </package>
+</struts>

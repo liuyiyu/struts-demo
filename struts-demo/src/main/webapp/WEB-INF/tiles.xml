@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+        "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN"
+        "http://tiles.apache.org/dtds/tiles-config_3_0.dtd">
+
+<tiles-definitions>
+    <!-- Base Layout Definition -->
+    <definition name="baseLayout" template="/WEB-INF/tiles/layout/base-layout.jsp">
+        <put-attribute name="title" value="Struts Demo"/>
+        <put-attribute name="header" value="/WEB-INF/tiles/layout/header.jsp"/>
+        <put-attribute name="menu" value="/WEB-INF/tiles/layout/menu.jsp"/>
+        <put-attribute name="body" value=""/>
+        <put-attribute name="footer" value="/WEB-INF/tiles/layout/footer.jsp"/>
+    </definition>
+
+    <!-- Home Page -->
+    <definition name="home" extends="baseLayout">
+        <put-attribute name="title" value="Home - Struts Demo"/>
+        <put-attribute name="body" value="/WEB-INF/tiles/pages/home.jsp"/>
+    </definition>
+
+    <!-- User List Page -->
+    <definition name="userList" extends="baseLayout">
+        <put-attribute name="title" value="User List - Struts Demo"/>
+        <put-attribute name="body" value="/WEB-INF/tiles/pages/user-list.jsp"/>
+    </definition>
+
+    <!-- User Form Page -->
+    <definition name="userForm" extends="baseLayout">
+        <put-attribute name="title" value="User Form - Struts Demo"/>
+        <put-attribute name="body" value="/WEB-INF/tiles/pages/user-form.jsp"/>
+    </definition>
+</tiles-definitions>
